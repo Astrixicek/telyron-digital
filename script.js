@@ -21,6 +21,7 @@ document.querySelectorAll(".section").forEach((section) => {
     observer.observe(section);
 });
 
+// Jemná animace projektových karet
 document.querySelectorAll(".project-card").forEach((card, index) => {
     card.style.transitionDelay = `${index * 100}ms`;
 });
