@@ -507,7 +507,6 @@ footer p {
     }
 }
 
-/* Scroll animations */
 .reveal {
     opacity: 0;
     transform: translateY(35px);
