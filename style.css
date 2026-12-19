@@ -558,3 +558,44 @@ html {
     transform: translateY(-10px) !important;
     transition: transform 0.3s ease !important;
 }
+
+/* HOW WE WORK SECTION */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.process-item {
+    padding: 30px;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.process-item:hover {
+    transform: translateY(-6px);
+    border-color: #c5ff4a;
+}
+
+.process-item > span {
+    color: #c5ff4a;
+    font-size: 0.9rem;
+}
+
+.process-item h3 {
+    margin: 25px 0 15px;
+    font-size: 1.4rem;
+}
+
+.process-item p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+}
