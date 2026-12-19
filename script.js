@@ -16,9 +16,10 @@ const observer = new IntersectionObserver((entries) => {
     threshold: 0.15
 });
 
-document.querySelectorAll(".section").forEach((section) => {
-    section.classList.add("reveal");
-    observer.observe(section);
+document.querySelectorAll(".project-card").forEach((card, index) => {
+    card.classList.add("reveal");
+    card.style.transitionDelay = `${index * 150}ms`;
+    observer.observe(card);
 });
 
 // Jemná animace projektových karet
