@@ -525,3 +525,26 @@ footer p {
         transition: none;
     }
 }
+/* ABOUT SECTION */
+
+.about-content {
+    max-width: 850px;
+    margin-top: 50px;
+}
+
+.about-content h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    margin-bottom: 30px;
+}
+
+.about-content h2 span {
+    color: #c5ff4a;
+}
+
+.about-content p {
+    max-width: 650px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #aaa;
+    margin-bottom: 20px;
+}
