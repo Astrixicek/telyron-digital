@@ -38,10 +38,17 @@ a {
 }
 
 .logo {
+    display: inline-block;
     font-family: "Space Grotesk", sans-serif;
     font-size: 21px;
     font-weight: 700;
     letter-spacing: -1px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
 }
 
 .logo span {
@@ -52,18 +59,35 @@ a {
 
 .nav {
     display: flex;
+    align-items: center;
     gap: 35px;
 }
 
 .nav a {
+    position: relative;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 1.5px;
-    transition: 0.3s;
+    transition: color 0.3s ease;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
 }
 
 .nav a:hover {
     color: var(--accent);
+}
+
+.nav a:hover::after {
+    width: 100%;
 }
 
 .header-cta {
@@ -160,13 +184,14 @@ a {
     display: grid;
     place-items: center;
     font-size: 22px;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
 
 .round-button:hover {
     background: var(--accent);
     color: var(--bg);
-    transform: translateY(5px);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(197, 255, 74, 0.15);
 }
 
 .hero-number {
@@ -176,6 +201,12 @@ a {
     color: var(--muted);
     font-size: 10px;
     letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.hero-number:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
 }
 
 .section {
@@ -357,13 +388,14 @@ a {
     padding: 17px 27px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
-    transition: 0.3s;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
 }
 
 .contact-button:hover {
     background: var(--white);
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(197, 255, 74, 0.12);
 }
 
 footer {
@@ -598,4 +630,15 @@ html {
     .process-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.project-info > span {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #c5ff4a;
+    transition: letter-spacing 0.3s ease;
+}
+
+.project-card:hover .project-info > span {
+    letter-spacing: 2.5px;
 }
