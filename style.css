@@ -548,3 +548,7 @@ footer p {
     color: #aaa;
     margin-bottom: 20px;
 }
+
+html {
+    scroll-behavior: smooth;
+}
