@@ -256,10 +256,11 @@ a {
 
 .project-card {
     overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.project-card:hover .project-image {
-    transform: scale(1.025);
+.project-card:hover {
+    transform: translateY(-6px);
 }
 
 .coffee-image {
@@ -551,4 +552,9 @@ footer p {
 
 html {
     scroll-behavior: smooth;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) !important;
+    transition: transform 0.3s ease !important;
 }
