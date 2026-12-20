@@ -20,6 +20,13 @@ body {
     background: var(--bg);
     color: var(--white);
     font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 a {
@@ -81,11 +88,13 @@ a {
     transition: width 0.3s ease;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a.is-active {
     color: var(--accent);
 }
 
-.nav a:hover::after {
+.nav a:hover::after,
+.nav a.is-active::after {
     width: 100%;
 }
 
@@ -151,7 +160,6 @@ a {
 .hero h1 {
     font-family: "Space Grotesk", sans-serif;
     font-size: clamp(65px, 10vw, 130px);
-    /* o něco vyšší řádkování kvůli českým háčkům a čárkám nad velkými písmeny */
     line-height: 1;
     letter-spacing: -8px;
     font-weight: 700;
@@ -216,6 +224,11 @@ a {
     border-top: 1px solid #ffffff15;
 }
 
+/* První sekce hned pod headerem nemá zbytečnou dvojitou linku */
+main > .section:first-child {
+    border-top: none;
+}
+
 .section-label {
     color: var(--accent);
     font-size: 10px;
@@ -223,25 +236,34 @@ a {
     margin-bottom: 50px;
 }
 
-/* Společný styl velkých nadpisů sekcí */
+/* Společný styl velkých nadpisů sekcí (h1 na podstránkách i h2 v podsekcích) */
+.about h1,
 .about h2,
+.section-heading h1,
 .section-heading h2,
+.services h1,
 .services h2,
+.pricing h1,
 .pricing h2,
 .process h2,
+.contact h1,
 .contact h2 {
     font-family: "Space Grotesk", sans-serif;
     font-size: clamp(42px, 6vw, 75px);
-    /* vyšší řádkování kvůli českým diakritickým znaménkům */
     line-height: 1.12;
     letter-spacing: -3px;
 }
 
+.about h1 span,
 .about h2 span,
+.section-heading h1 span,
 .section-heading h2 span,
+.services h1 span,
 .services h2 span,
+.pricing h1 span,
 .pricing h2 span,
 .process h2 span,
+.contact h1 span,
 .contact h2 span {
     color: var(--accent);
 }
@@ -259,6 +281,7 @@ a {
     margin-top: 50px;
 }
 
+.about-content h1,
 .about-content h2 {
     font-size: clamp(2.5rem, 6vw, 5rem);
     margin-bottom: 30px;
@@ -319,7 +342,6 @@ a {
     transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-/* !important je tu schválně, aby hover přebil .reveal.visible */
 .project-card:hover {
     transform: translateY(-10px) !important;
     transition: transform 0.3s ease !important;
@@ -375,9 +397,16 @@ a {
     font-size: 11px;
 }
 
+.demo-note a {
+    color: var(--accent);
+    border-bottom: 1px solid #c4f06a60;
+}
+
 /* SERVICES */
 
+.services h1,
 .services h2,
+.pricing h1,
 .pricing h2 {
     margin-bottom: 60px;
 }
@@ -576,7 +605,6 @@ a {
     letter-spacing: 2px;
 }
 
-/* čtyři sloupce se vejdou jen na širokém displeji */
 @media (max-width: 1360px) {
     .pricing-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -640,6 +668,7 @@ a {
     background: var(--surface);
 }
 
+.contact h1,
 .contact h2 {
     margin-bottom: 25px;
 }
@@ -715,6 +744,7 @@ footer {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+    border-top: 1px solid #ffffff15;
 }
 
 footer p {
@@ -853,12 +883,18 @@ footer p {
         height: 230px;
     }
 
+    .about h1,
     .about h2,
+    .section-heading h1,
     .section-heading h2,
+    .services h1,
     .services h2,
+    .pricing h1,
     .pricing h2,
     .process h2,
+    .contact h1,
     .contact h2,
+    .about-content h1,
     .about-content h2 {
         font-size: clamp(32px, 10.5vw, 42px);
         letter-spacing: -2px;
